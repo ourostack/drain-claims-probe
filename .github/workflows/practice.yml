@@ -1,0 +1,13 @@
+name: practice
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  both-lines:
+    if: startsWith(github.head_ref, 'sortie/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: grep -qx goodbye sortie/hello.txt || { echo "::error::sortie/hello.txt needs a second line, goodbye"; exit 1; }
